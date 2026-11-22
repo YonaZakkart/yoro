@@ -241,3 +241,53 @@ const replayDeclineDialogue9 = [
     { key: "e9_decline_1", pause: 1600 },
     { key: "e9_decline_2", pause: 2000 }
 ];
+// Evento 10
+// Piedra, papel o tijeras (Casual)
+const introDialogue10 = [
+    { key: "e10_intro_1", pause: 1800 },
+    { key: "e10_intro_2", pause: 1800 },
+    { key: "e10_intro_3", pause: 2200 },
+    { key: "e10_intro_4", pause: 1800 }
+];
+
+const outroDialogue10 = [
+    { key: "e10_outro_1", pause: 1800 },
+    { key: "e10_outro_2", pause: 2200 },
+    { key: "e10_outro_3", pause: 1800 }
+];
+
+const replayAcceptDialogue10 = [
+    { key: "e10_accept_1", pause: 1800 },
+    { key: "e10_accept_2", pause: 1200 }
+];
+
+const replayDeclineDialogue10 = [
+    { key: "e10_decline_1", pause: 1600 },
+    { key: "e10_decline_2", pause: 2000 }
+];
+
+// Evento 11
+// Piedra, papel o tijeras 1.1 (Desafio y Experto)
+const introDialogue11 = [
+    { key: "e11_intro_1", pause: 1800 },
+    { key: "e11_intro_2", pause: 2200 },
+    { key: "e11_intro_3", pause: 2400 },
+    { key: "e11_intro_4", pause: 1600 },
+    { key: "e11_intro_5", pause: 1600 }
+];
+
+const outroDialogue11 = [
+    { key: "e11_outro_1", pause: 1800 },
+    { key: "e11_outro_2", pause: 2000 },
+    { key: "e11_outro_3", pause: 1800 }
+];
+
+const replayAcceptDialogue11 = [
+    { key: "e11_accept_1", pause: 1800 },
+    { key: "e11_accept_2", pause: 1200 }
+];
+
+const replayDeclineDialogue11 = [
+    { key: "e11_decline_1", pause: 1600 },
+    { key: "e11_decline_2", pause: 2000 }
+];
