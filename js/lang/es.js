@@ -416,7 +416,7 @@ const lang_es = {
     e11_intro_3: "Y en Experto, casi siempre tengo una carta guardada",
     e11_intro_4: "¿Te atreves?",
     e11_intro_5: "Elige un modo",
-    e11_outro_1: "¿Ves? Te lo advertí",
+    e11_outro_1: "¿Qué tal? Ahora juego en serio",
     e11_outro_2: "Pero jugaste bien",
     e11_outro_3: "Regresa cuando quieras revancha",
     e11_accept_1: "¿Otra revancha?",

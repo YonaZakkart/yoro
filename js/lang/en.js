@@ -406,7 +406,7 @@ const lang_en = {
     e11_intro_3: "And in Expert, I almost always have a card up my sleeve",
     e11_intro_4: "Do you dare?",
     e11_intro_5: "Pick a mode",
-    e11_outro_1: "See? I warned you",
+    e11_outro_1: "How was that? Now I play seriously",
     e11_outro_2: "But you played well",
     e11_outro_3: "Come back whenever you want a rematch",
     e11_accept_1: "Another rematch?",
