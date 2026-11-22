@@ -236,6 +236,8 @@
                         data-i18n="game_cuenta_conmigo">Cuenta Conmigo</button>
                     <button data-game="hangman" class="px-4 py-2 btn-primary w-full"
                         data-i18n="game_ahorcado">Ahorcado</button>
+                    <button data-game="rps" class="px-4 py-2 btn-primary w-full"
+                        data-i18n="game_rps">Piedra, papel o tijeras</button>
                 </div>
             </div>
 
@@ -447,6 +449,45 @@
         <button id="hangman-results-accept" data-i18n="btn_accept"
             class="hidden mt-4 px-4 py-2 btn-primary">Aceptar</button>
 
+        <!-- Piedra, papel o tijeras: tres rondas decisivas; un empate repite la ronda -->
+        <div id="rps-ui" class="hidden mt-6 flex flex-col items-center gap-3 w-full max-w-md px-4">
+            <p id="rps-round-label" class="text-label-code font-label-code opacity-70"></p>
+            <div id="rps-choices" class="flex justify-center gap-2 w-full">
+                <button data-rps-choice="rock" class="rps-choice px-3 py-2 btn-primary">
+                    <span class="text-xl leading-none">✊</span>
+                    <span data-i18n="rps_rock">Piedra</span>
+                </button>
+                <button data-rps-choice="paper" class="rps-choice px-3 py-2 btn-primary">
+                    <span class="text-xl leading-none">✋</span>
+                    <span data-i18n="rps_paper">Papel</span>
+                </button>
+                <button data-rps-choice="scissors" class="rps-choice px-3 py-2 btn-primary">
+                    <span class="text-xl leading-none">✌️</span>
+                    <span data-i18n="rps_scissors">Tijeras</span>
+                </button>
+            </div>
+            <div id="rps-arena" class="hidden flex flex-col items-center gap-2 w-full">
+                <div class="rps-slot panel-box">
+                    <span class="text-label-code font-label-code opacity-60" data-i18n="rps_yoro_pick">Yoro</span>
+                    <span id="rps-yoro-value" class="text-headline-md font-headline-md">?</span>
+                </div>
+                <div class="rps-divider"></div>
+                <div class="rps-slot panel-box">
+                    <span class="text-label-code font-label-code opacity-60" data-i18n="rps_player_pick">Tú</span>
+                    <span id="rps-player-value" class="text-headline-md font-headline-md">?</span>
+                </div>
+            </div>
+            <p id="rps-round-result" class="text-body-md font-body-md text-center min-h-[24px]"></p>
+            <button id="rps-next-button" class="hidden px-4 py-2 btn-primary" data-i18n="rps_next_round">Siguiente
+                ronda</button>
+            <div id="rps-results" class="hidden flex flex-col items-center gap-2 w-full panel-box">
+                <h3 id="rps-results-title" class="text-headline-md font-headline-md text-center"></h3>
+                <div id="rps-results-lines" class="flex flex-col gap-1 text-body-md font-body-md text-center"></div>
+                <button id="rps-results-accept" class="mt-2 px-4 py-2 btn-primary"
+                    data-i18n="btn_accept">Aceptar</button>
+            </div>
+        </div>
+
         <!-- Menu: elegir que juego jugar -->
         <div id="game-menu-ui" class="hidden mt-8 flex flex-col items-center gap-3 panel-box">
         </div>
@@ -517,6 +558,7 @@
     <script src="js/games/math.js"></script>
     <script src="js/games/hangman-data.js"></script>
     <script src="js/games/hangman.js"></script>
+    <script src="js/games/rps.js"></script>
     <script src="js/core/music.js"></script>
     <script src="js/main.js"></script>
     <script src="js/ui/settings-panel.js"></script>

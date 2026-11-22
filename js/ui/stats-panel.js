@@ -10,7 +10,8 @@ const statsGeneralList = document.getElementById("stats-general-list");
 const gameNameKeys = {
     number: "game_guess_number",
     countWithMe: "game_cuenta_conmigo",
-    hangman: "game_ahorcado"
+    hangman: "game_ahorcado",
+    rps: "game_rps"
 };
 
 // convierte "2026-10-14" en "14/10/2026" (o un guion si todavia no hay fecha)
@@ -39,7 +40,7 @@ function getMostPlayedGame() {
 // arma las filas de la vista general con los datos actuales
 function renderStatsGeneral() {
     const games = stats.games;
-    const totalPlays = games.number.plays + games.countWithMe.plays + games.hangman.plays;
+    const totalPlays = games.number.plays + games.countWithMe.plays + games.hangman.plays + games.rps.plays;
     const winRate = formatPercent(games.hangman.wins, games.hangman.plays);
     const playerName = getPlayerName() || "—";
 
@@ -209,6 +210,24 @@ const statsDetailBuilders = {
                     [t("stat_revives"), experto.revives]
                 ]
             }
+        ];
+    },
+
+    rps: () => {
+        const r = stats.games.rps;
+        const modeRows = (mode) => [
+            [t("stat_games"), mode.plays],
+            [t("stat_wins"), mode.wins],
+            [t("stat_losses"), mode.losses],
+            [t("stat_win_rate"), formatPercent(mode.wins, mode.plays)],
+            [t("stat_round_draws"), mode.draws]
+        ];
+
+        return [
+            { title: t("stat_general"), rows: modeRows(r) },
+            { title: t("mode_casual"), rows: modeRows(r.modes.casual) },
+            { title: t("mode_desafio"), rows: modeRows(r.modes.desafio) },
+            { title: t("mode_experto"), rows: modeRows(r.modes.experto) }
         ];
     }
 };

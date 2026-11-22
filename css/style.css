@@ -456,6 +456,38 @@ body {
     padding: 14px 16px;
 }
 
+/* Piedra, papel o tijeras: botones de eleccion y campos de la ronda */
+.rps-choice {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    min-width: 84px;
+}
+
+.rps-slot {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    width: 100%;
+    padding: 10px 16px;
+}
+
+.rps-divider {
+    width: 2px;
+    height: 20px;
+    background: rgba(110, 231, 242, 0.25);
+}
+
+@media (max-width: 380px) {
+    .rps-choice {
+        min-width: 0;
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+}
+
 /* Ahorcado Experto: boton de pista */
 @keyframes hintGlow {
 
