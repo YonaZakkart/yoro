@@ -202,12 +202,15 @@ function getLatestGames() {
     });
 
     return Object.values(latestByFamily).map(game => {
-        const familyModes = [];
+        // los modos del evento mas reciente mandan; los de versiones anteriores solo rellenan huecos
+        const familyModes = [...(game.modes || [])];
         games
             .filter(event => event.gameId === game.gameId)
             .forEach(event => (event.modes || []).forEach(mode => {
                 if (!familyModes.some(existing => existing.id === mode.id)) familyModes.push(mode);
             }));
+        const modeOrder = ["casual", "desafio", "experto", "infinito"];
+        familyModes.sort((a, b) => modeOrder.indexOf(a.id) - modeOrder.indexOf(b.id));
         return familyModes.length > 0 ? { ...game, modes: familyModes } : game;
     });
 }
