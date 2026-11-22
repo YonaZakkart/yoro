@@ -317,8 +317,7 @@ function showGameMenu() {
 
     latestGamesList.forEach(game => {
         const button = document.createElement("button");
-        const baseName = t("game_" + game.gameId);
-        button.textContent = game.gameVersion ? `${baseName} ${game.gameVersion}` : baseName;
+        button.textContent = t("game_" + game.gameId);
         button.className = "px-4 py-2 btn-primary";
         button.dataset.gameId = game.gameId;
 
