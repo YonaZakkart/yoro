@@ -632,3 +632,20 @@ body {
     text-decoration: underline;
     text-underline-offset: 3px;
 }
+
+/* Los tres modos de PPoT deben caber juntos al repetir desde el menu. */
+#mode-menu-ui.rps-mode-menu {
+    width: min(100% - 32px, 560px);
+    gap: 12px;
+    padding: 16px;
+    justify-content: center;
+}
+
+.rps-mode-menu > div {
+    flex: 1;
+    min-width: 0;
+}
+
+.rps-mode-menu button {
+    padding-inline: 8px;
+}

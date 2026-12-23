@@ -400,6 +400,7 @@ let currentModeMenuEvent = null;
 function showModeMenu(event) {
     const modeMenuUI = document.getElementById("mode-menu-ui");
     currentModeMenuEvent = event;
+    modeMenuUI.classList.toggle("rps-mode-menu", event.gameId === "rps");
     modeMenuUI.innerHTML = "";
 
     event.modes.forEach(mode => {
