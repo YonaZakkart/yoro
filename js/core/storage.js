@@ -76,6 +76,14 @@ function createInitialStats() {
                     desafio: { plays: 0, wins: 0, losses: 0, bestMargin: null },
                     experto: { plays: 0, wins: 0, losses: 0, bestMargin: null, hintsUsed: 0, revives: 0 }
                 }
+            },
+            rps: {
+                plays: 0, wins: 0, losses: 0, draws: 0,
+                modes: {
+                    casual: { plays: 0, wins: 0, losses: 0, draws: 0 },
+                    desafio: { plays: 0, wins: 0, losses: 0, draws: 0 },
+                    experto: { plays: 0, wins: 0, losses: 0, draws: 0 }
+                }
             }
         }
     };

@@ -154,6 +154,34 @@ const events = [
         start: showModeMenu,
         isGame: true
     },
+    {   //evento 10. Piedra, papel o tijeras (Casual)
+        id: "event_10_rps",
+        gameId: "rps",
+        introDialogue: introDialogue10,
+        outroDialogue: outroDialogue10,
+        replayAcceptDialogue: replayAcceptDialogue10,
+        replayDeclineDialogue: replayDeclineDialogue10,
+        modes: [
+            { id: "casual", descriptionKey: "e10_mode_casual", start: runRpsGame }
+        ],
+        start: showModeMenu,
+        isGame: true
+    },
+    {   //evento 11. Piedra, papel o tijeras 1.1 (Desafio y Experto)
+        id: "event_11_rps_1_1",
+        gameId: "rps",
+        gameVersion: "1.1",
+        introDialogue: introDialogue11,
+        outroDialogue: outroDialogue11,
+        replayAcceptDialogue: replayAcceptDialogue11,
+        replayDeclineDialogue: replayDeclineDialogue11,
+        modes: [
+            { id: "desafio", descriptionKey: "e11_mode_desafio", start: runRpsGame },
+            { id: "experto", descriptionKey: "e11_mode_experto", start: runRpsGame }
+        ],
+        start: showModeMenu,
+        isGame: true
+    },
 ];
 
 // busca el siguiente evento sin completar
@@ -162,7 +190,9 @@ function findNextEvent() {
     return events.find(event => !completed.includes(event.id)) || null;
 }
 
-// devuelve solo la version mas reciente de cada juego (por gameId)
+// devuelve solo la version mas reciente de cada juego (por gameId).
+// Los modos de versiones anteriores se conservan en el evento mas reciente para que
+// sigan disponibles al repetir el juego desde el menu (por ejemplo, el Casual de PPoT).
 function getLatestGames() {
     const games = events.filter(event => event.isGame);
     const latestByFamily = {};
@@ -171,7 +201,18 @@ function getLatestGames() {
         latestByFamily[game.gameId] = game;
     });
 
-    return Object.values(latestByFamily);
+    return Object.values(latestByFamily).map(game => {
+        // los modos del evento mas reciente mandan; los de versiones anteriores solo rellenan huecos
+        const familyModes = [...(game.modes || [])];
+        games
+            .filter(event => event.gameId === game.gameId)
+            .forEach(event => (event.modes || []).forEach(mode => {
+                if (!familyModes.some(existing => existing.id === mode.id)) familyModes.push(mode);
+            }));
+        const modeOrder = ["casual", "desafio", "experto", "infinito"];
+        familyModes.sort((a, b) => modeOrder.indexOf(a.id) - modeOrder.indexOf(b.id));
+        return familyModes.length > 0 ? { ...game, modes: familyModes } : game;
+    });
 }
 
 const dialogueContainer = document.querySelector(".dialogue-text");
@@ -248,10 +289,12 @@ function getAvailableCuriosities() {
     const n = stats.games.number;
     const c = stats.games.countWithMe;
     const h = stats.games.hangman;
-    const totalPlays = n.plays + c.plays + h.plays;
+    const r = stats.games.rps;
+    const totalPlays = n.plays + c.plays + h.plays + r.plays;
     const numberName = t("game_guess_number");
     const countName = t("game_cuenta_conmigo");
     const hangmanName = t("game_ahorcado");
+    const rpsName = t("game_rps");
 
     const list = [
         tp("cur_visits", stats.visits),
@@ -264,6 +307,8 @@ function getAvailableCuriosities() {
         h.plays > 0 ? tp("cur_game_plays", h.plays, { game: hangmanName }) : null,
         h.wins > 0 ? tp("cur_hangman_wins", h.wins, { game: hangmanName }) : null,
         h.bestMargin !== null ? t("cur_hangman_margin", { game: hangmanName, lives: formatUnits(h.bestMargin, "unit_lives") }) : null,
+        r.plays > 0 ? tp("cur_game_plays", r.plays, { game: rpsName }) : null,
+        r.wins > 0 ? tp("cur_rps_wins", r.wins, { game: rpsName }) : null,
         totalPlays > 0 ? tp("cur_total_games", totalPlays) : null
     ];
 
@@ -317,8 +362,7 @@ function showGameMenu() {
 
     latestGamesList.forEach(game => {
         const button = document.createElement("button");
-        const baseName = t("game_" + game.gameId);
-        button.textContent = game.gameVersion ? `${baseName} ${game.gameVersion}` : baseName;
+        button.textContent = t("game_" + game.gameId);
         button.className = "px-4 py-2 btn-primary";
         button.dataset.gameId = game.gameId;
 
@@ -356,6 +400,7 @@ let currentModeMenuEvent = null;
 function showModeMenu(event) {
     const modeMenuUI = document.getElementById("mode-menu-ui");
     currentModeMenuEvent = event;
+    modeMenuUI.classList.toggle("rps-mode-menu", event.gameId === "rps");
     modeMenuUI.innerHTML = "";
 
     event.modes.forEach(mode => {

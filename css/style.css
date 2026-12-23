@@ -456,6 +456,58 @@ body {
     padding: 14px 16px;
 }
 
+/* Piedra, papel o tijeras: botones de eleccion y campos de la ronda */
+.rps-choice {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    flex: 1;
+    min-width: 0;
+    min-height: 112px;
+}
+
+.rps-hand {
+    display: block;
+    width: min(100%, 88px);
+    height: 82px;
+    object-fit: contain;
+}
+
+.rps-choice:focus-visible {
+    outline: 2px solid var(--yoro-eye);
+    outline-offset: 4px;
+}
+
+.rps-slot {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    width: 100%;
+    padding: 10px 16px;
+}
+
+#rps-results-lines {
+    max-height: min(24svh, 180px);
+    overflow-y: auto;
+    width: 100%;
+}
+
+.rps-divider {
+    width: 2px;
+    height: 20px;
+    background: rgba(110, 231, 242, 0.25);
+}
+
+@media (max-width: 380px) {
+    .rps-choice {
+        min-width: 0;
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+}
+
 /* Ahorcado Experto: boton de pista */
 @keyframes hintGlow {
 
@@ -556,4 +608,44 @@ body {
 #language-button .material-symbols-outlined {
     position: absolute;
     right: 12px;
+}
+/* Creditos: contenido desplazable dentro del panel de opciones. */
+#settings-credits {
+    width: min(100% - 32px, 420px);
+    max-height: 70svh;
+    overflow-y: auto;
+    line-height: 1.5;
+}
+
+#settings-credits h4 {
+    margin-top: 16px;
+    font-weight: 600;
+}
+
+#settings-credits dd {
+    margin-bottom: 8px;
+    opacity: 0.7;
+}
+
+#settings-credits a {
+    color: var(--yoro-eye);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* Los tres modos de PPoT deben caber juntos al repetir desde el menu. */
+#mode-menu-ui.rps-mode-menu {
+    width: min(100% - 32px, 560px);
+    gap: 12px;
+    padding: 16px;
+    justify-content: center;
+}
+
+.rps-mode-menu > div {
+    flex: 1;
+    min-width: 0;
+}
+
+.rps-mode-menu button {
+    padding-inline: 8px;
 }

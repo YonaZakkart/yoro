@@ -42,3 +42,13 @@ Guess letter by letter or go for the whole word. Accents don't matter: typing `o
 - **Expert**: 10 lives, longer words (6+ letters), one try for the whole word. After 3 missed letters you can buy a hint (reveals a letter, costs 2 lives). If you lose, Yoro may offer one second chance.
 
 At the end, a results table shows the word, your attempts and the lives you had left.
+
+## Rock, Paper, Scissors
+
+Choose a hand and play three decisive rounds with Yoro. A draw repeats the same round.
+
+- **Casual**: three warm-up rounds, introduced in the first event.
+- **Challenge**: Yoro gives his best in the final round.
+- **Expert**: Yoro shows all his skill. After a loss, choose **2 more rounds** to continue with the same score, or **Finish** to end the match.
+
+The second event introduces Challenge and Expert. All three modes remain available when replaying from the game menu. The results show the cumulative score and each decisive round; match statistics are saved once you choose **Finish**.

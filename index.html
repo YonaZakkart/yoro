@@ -194,6 +194,28 @@
                 Juego</button>
             <button data-option="credits" class="px-4 py-2 btn-primary w-full" data-i18n="opt_credits">Créditos</button>
         </div>
+        <section id="settings-credits" tabindex="-1" class="hidden panel-box" aria-labelledby="credits-title">
+            <h3 id="credits-title" class="text-headline-md font-headline-md" data-i18n="opt_credits">Créditos</h3>
+            <h4 data-i18n="credits_yoro_design">Diseño de Yoro</h4>
+            <p><a href="https://github.com/YonaZakkart" target="_blank" rel="noopener noreferrer">YonaZakkart</a></p>
+            <h4 data-i18n="credits_yoro_redesign">Rediseño de Yoro v2 (v0.54)</h4>
+            <p>YamiNeco · <a href="https://www.tiktok.com/@musaki_chaos" target="_blank" rel="noopener noreferrer">TikTok</a>
+                · <a href="https://yamineco.substack.com" target="_blank" rel="noopener noreferrer">Substack</a></p>
+            <h4 data-i18n="credits_games">Juegos</h4>
+            <dl>
+                <dt data-i18n="game_guess_number">Adivina el Número</dt><dd>YonaZakkart</dd>
+                <dt data-i18n="game_cuenta_conmigo">Cuenta Conmigo</dt><dd>YonaZakkart</dd>
+                <dt data-i18n="game_ahorcado">Ahorcado</dt><dd>YonaZakkart &amp; Claude</dd>
+            </dl>
+            <h4 data-i18n="credits_music">Música</h4>
+            <p><strong>The Child</strong> · Umplix</p>
+            <p><span data-i18n="credits_license">Licencia</span>: CC0 ·
+                <a href="https://opengameart.org/content/the-child" target="_blank" rel="noopener noreferrer">OpenGameArt.org</a></p>
+            <p class="mt-3"><strong>Eyeless (Retrowave)</strong> · Never Sleep</p>
+            <p><span data-i18n="credits_license">Licencia</span>: CC-BY 4.0, CC-BY 3.0, CC0 ·
+                <a href="https://opengameart.org/content/eyeless-retrowave" target="_blank" rel="noopener noreferrer">OpenGameArt.org</a></p>
+            <button id="credits-back-button" class="mt-4 px-4 py-2 btn-secondary" data-i18n="btn_back">Volver</button>
+        </section>
         <div id="settings-name-form" class="hidden flex flex-col items-center gap-3 w-64 panel-box">
             <p class="text-body-md font-body-md opacity-80" data-i18n="settings_name_prompt">¿Cómo quieres que te llame?
             </p>
@@ -236,6 +258,8 @@
                         data-i18n="game_cuenta_conmigo">Cuenta Conmigo</button>
                     <button data-game="hangman" class="px-4 py-2 btn-primary w-full"
                         data-i18n="game_ahorcado">Ahorcado</button>
+                    <button data-game="rps" class="px-4 py-2 btn-primary w-full"
+                        data-i18n="game_rps">Piedra, papel o tijeras</button>
                 </div>
             </div>
 
@@ -447,6 +471,49 @@
         <button id="hangman-results-accept" data-i18n="btn_accept"
             class="hidden mt-4 px-4 py-2 btn-primary">Aceptar</button>
 
+        <!-- Piedra, papel o tijeras: tres rondas decisivas; un empate repite la ronda -->
+        <div id="rps-ui" class="hidden mt-6 flex flex-col items-center gap-3 w-full max-w-md px-4">
+            <p id="rps-round-label" class="text-label-code font-label-code opacity-70"></p>
+            <div id="rps-choices" class="flex justify-center gap-2 w-full">
+                <button data-rps-choice="rock" class="rps-choice px-3 py-2 btn-primary">
+                    <img src="assets/images/rps/rock.svg" class="rps-hand" width="88" height="82" alt="" />
+                    <span data-i18n="rps_rock">Piedra</span>
+                </button>
+                <button data-rps-choice="paper" class="rps-choice px-3 py-2 btn-primary">
+                    <img src="assets/images/rps/paper.svg" class="rps-hand" width="88" height="82" alt="" />
+                    <span data-i18n="rps_paper">Papel</span>
+                </button>
+                <button data-rps-choice="scissors" class="rps-choice px-3 py-2 btn-primary">
+                    <img src="assets/images/rps/scissors.svg" class="rps-hand" width="88" height="82" alt="" />
+                    <span data-i18n="rps_scissors">Tijeras</span>
+                </button>
+            </div>
+            <div id="rps-arena" class="hidden flex flex-col items-center gap-2 w-full">
+                <div class="rps-slot panel-box">
+                    <span class="text-label-code font-label-code opacity-60" data-i18n="rps_yoro_pick">Yoro</span>
+                    <span id="rps-yoro-value" class="text-headline-md font-headline-md">?</span>
+                </div>
+                <div class="rps-divider"></div>
+                <div class="rps-slot panel-box">
+                    <span class="text-label-code font-label-code opacity-60" data-i18n="rps_player_pick">Tú</span>
+                    <span id="rps-player-value" class="text-headline-md font-headline-md">?</span>
+                </div>
+            </div>
+            <p id="rps-round-result" role="status" class="text-body-md font-body-md text-center min-h-[24px]"></p>
+            <button id="rps-next-button" class="hidden px-4 py-2 btn-primary">Siguiente ronda</button>
+            <div id="rps-results" class="hidden flex flex-col items-center gap-2 w-full panel-box">
+                <h3 id="rps-results-title" class="text-headline-md font-headline-md text-center"></h3>
+                <p id="rps-score" class="text-body-md font-body-md text-center"></p>
+                <div id="rps-results-lines" class="flex flex-col gap-1 text-body-md font-body-md text-center"></div>
+                <div class="flex flex-wrap justify-center gap-2 mt-2">
+                    <button id="rps-extra-button" class="hidden px-4 py-2 btn-secondary"
+                        data-i18n="rps_two_more">2 rondas más</button>
+                    <button id="rps-results-accept" class="px-4 py-2 btn-primary"
+                        data-i18n="btn_finish">Finalizar</button>
+                </div>
+            </div>
+        </div>
+
         <!-- Menu: elegir que juego jugar -->
         <div id="game-menu-ui" class="hidden mt-8 flex flex-col items-center gap-3 panel-box">
         </div>
@@ -517,6 +584,7 @@
     <script src="js/games/math.js"></script>
     <script src="js/games/hangman-data.js"></script>
     <script src="js/games/hangman.js"></script>
+    <script src="js/games/rps.js"></script>
     <script src="js/core/music.js"></script>
     <script src="js/main.js"></script>
     <script src="js/ui/settings-panel.js"></script>
