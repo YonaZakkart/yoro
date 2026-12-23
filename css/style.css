@@ -609,3 +609,26 @@ body {
     position: absolute;
     right: 12px;
 }
+/* Creditos: contenido desplazable dentro del panel de opciones. */
+#settings-credits {
+    width: min(100% - 32px, 420px);
+    max-height: 70svh;
+    overflow-y: auto;
+    line-height: 1.5;
+}
+
+#settings-credits h4 {
+    margin-top: 16px;
+    font-weight: 600;
+}
+
+#settings-credits dd {
+    margin-bottom: 8px;
+    opacity: 0.7;
+}
+
+#settings-credits a {
+    color: var(--yoro-eye);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}

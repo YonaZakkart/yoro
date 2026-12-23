@@ -87,6 +87,9 @@ languageDropdown.querySelectorAll("[data-lang]").forEach(btn => {
 
 // Opcion "Cambiar mi nombre" del panel de opciones
 const settingsOptions = document.getElementById("settings-options");
+const settingsCredits = document.getElementById("settings-credits");
+const creditsOption = document.querySelector('[data-option="credits"]');
+const creditsBackButton = document.getElementById("credits-back-button");
 const settingsNameForm = document.getElementById("settings-name-form");
 const settingsNameInput = document.getElementById("settings-name-input");
 const settingsNameSave = document.getElementById("settings-name-save");
@@ -98,6 +101,7 @@ enableEnterKey(settingsNameInput, settingsNameSave);
 
 // vuelve a la lista de opciones y limpia el mensaje
 function showSettingsOptions() {
+    settingsCredits.classList.add("hidden");
     settingsNameForm.classList.add("hidden");
     settingsConfirm.classList.add("hidden");
     settingsOptions.classList.remove("hidden");
@@ -105,6 +109,19 @@ function showSettingsOptions() {
     pendingConfirmAction = null;
     pendingDeclineAction = null;
 }
+
+creditsOption.onclick = () => {
+    settingsOptions.classList.add("hidden");
+    settingsMessage.textContent = "";
+    settingsCredits.classList.remove("hidden");
+    settingsCredits.focus();
+    settingsCredits.scrollTop = 0;
+};
+
+creditsBackButton.onclick = () => {
+    showSettingsOptions();
+    creditsOption.focus();
+};
 
 changeNameOption.onclick = () => {
     settingsMessage.textContent = "";
