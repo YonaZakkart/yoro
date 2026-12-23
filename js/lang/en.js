@@ -378,6 +378,9 @@ const lang_en = {
     rps_round_won: "You won the round",
     rps_round_lost: "Yoro won the round",
     rps_round_draw: "Draw. The round repeats",
+    rps_two_more: "2 more rounds",
+    rps_score: "You: {player} · Yoro: {yoro}",
+    btn_finish: "Finish",
     rps_next_round: "Next round",
     rps_repeat_round: "Repeat round",
     rps_results_title_won: "You won the match!",
@@ -398,12 +401,12 @@ const lang_en = {
     e10_accept_2: "Let's go!",
     e10_decline_1: "Oh... that's okay",
     e10_decline_2: "I'll keep practicing",
-    e10_mode_casual: "Yoro picks at random; a draw repeats the round",
+    e10_mode_casual: "Three warm-up rounds; draws repeat the round",
 
     // Event 11: Rock, Paper, Scissors 1.1 (Challenge and Expert)
     e11_intro_1: "{name}, now I'll play seriously",
-    e11_intro_2: "In Challenge, the last round won't be so fair...",
-    e11_intro_3: "And in Expert, I almost always have a card up my sleeve",
+    e11_intro_2: "In Challenge, I save my strength for the last round",
+    e11_intro_3: "And in Expert, I'll show all my skill",
     e11_intro_4: "Do you dare?",
     e11_intro_5: "Pick a mode",
     e11_outro_1: "How was that? Now I play seriously",
@@ -412,9 +415,9 @@ const lang_en = {
     e11_accept_1: "Another rematch?",
     e11_accept_2: "Pick the mode",
     e11_decline_1: "Oh... that's okay",
-    e11_decline_2: "I'll practice my tricks",
-    e11_mode_desafio: "Rounds 1 and 2 are random; in round 3 Yoro picks the option that beats you",
-    e11_mode_experto: "Two rounds with Yoro winning and one random; the player cannot win the match",
+    e11_decline_2: "I'll keep training for the rematch",
+    e11_mode_desafio: "Three rounds; Yoro gives his best in the last one",
+    e11_mode_experto: "Yoro shows all his skill. How about 2 more rounds?",
 
     // Rock, Paper, Scissors stats and curiosities
     stat_round_draws: "Drawn rounds",

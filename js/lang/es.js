@@ -388,6 +388,9 @@ const lang_es = {
     rps_round_won: "Ganaste la ronda",
     rps_round_lost: "Yoro ganó la ronda",
     rps_round_draw: "Empate. Se repite la ronda",
+    rps_two_more: "2 rondas más",
+    rps_score: "Tú: {player} · Yoro: {yoro}",
+    btn_finish: "Finalizar",
     rps_next_round: "Siguiente ronda",
     rps_repeat_round: "Repetir ronda",
     rps_results_title_won: "¡Ganaste la partida!",
@@ -408,12 +411,12 @@ const lang_es = {
     e10_accept_2: "¡Vamos!",
     e10_decline_1: "Oh... está bien",
     e10_decline_2: "Seguiré practicando",
-    e10_mode_casual: "Yoro elige al azar; un empate repite la ronda",
+    e10_mode_casual: "Tres rondas para entrar en calor; los empates se repiten",
 
     // Evento 11: Piedra, papel o tijeras 1.1 (Desafío y Experto)
     e11_intro_1: "{name}, ahora jugaré en serio",
-    e11_intro_2: "En Desafío, la última ronda no será tan justa...",
-    e11_intro_3: "Y en Experto, casi siempre tengo una carta guardada",
+    e11_intro_2: "En Desafío, guardo fuerzas para la última ronda",
+    e11_intro_3: "Y en Experto, mostraré toda mi habilidad",
     e11_intro_4: "¿Te atreves?",
     e11_intro_5: "Elige un modo",
     e11_outro_1: "¿Qué tal? Ahora juego en serio",
@@ -422,9 +425,9 @@ const lang_es = {
     e11_accept_1: "¿Otra revancha?",
     e11_accept_2: "Elige el modo",
     e11_decline_1: "Oh... está bien",
-    e11_decline_2: "Practicaré mis trampas",
-    e11_mode_desafio: "Rondas 1 y 2 al azar; en la ronda 3 Yoro elige la opción que lo hace ganar",
-    e11_mode_experto: "Dos rondas con Yoro ganando y una al azar; el jugador no puede ganar la partida",
+    e11_decline_2: "Seguiré entrenando para la revancha",
+    e11_mode_desafio: "Tres rondas; Yoro se esfuerza al máximo en la última",
+    e11_mode_experto: "Yoro muestra toda su habilidad. ¿Una revancha de 2 rondas más?",
 
     // Estadísticas y curiosidades de Piedra, papel o tijeras
     stat_round_draws: "Rondas empatadas",

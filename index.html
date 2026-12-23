@@ -477,13 +477,18 @@
                     <span id="rps-player-value" class="text-headline-md font-headline-md">?</span>
                 </div>
             </div>
-            <p id="rps-round-result" class="text-body-md font-body-md text-center min-h-[24px]"></p>
+            <p id="rps-round-result" role="status" class="text-body-md font-body-md text-center min-h-[24px]"></p>
             <button id="rps-next-button" class="hidden px-4 py-2 btn-primary">Siguiente ronda</button>
             <div id="rps-results" class="hidden flex flex-col items-center gap-2 w-full panel-box">
                 <h3 id="rps-results-title" class="text-headline-md font-headline-md text-center"></h3>
+                <p id="rps-score" class="text-body-md font-body-md text-center"></p>
                 <div id="rps-results-lines" class="flex flex-col gap-1 text-body-md font-body-md text-center"></div>
-                <button id="rps-results-accept" class="mt-2 px-4 py-2 btn-primary"
-                    data-i18n="btn_accept">Aceptar</button>
+                <div class="flex flex-wrap justify-center gap-2 mt-2">
+                    <button id="rps-extra-button" class="hidden px-4 py-2 btn-secondary"
+                        data-i18n="rps_two_more">2 rondas más</button>
+                    <button id="rps-results-accept" class="px-4 py-2 btn-primary"
+                        data-i18n="btn_finish">Finalizar</button>
+                </div>
             </div>
         </div>
 

@@ -1,6 +1,6 @@
 // Piedra, papel o tijeras: tres rondas decisivas; un empate repite la misma ronda.
 // Casual: Yoro elige al azar. Desafio: ronda 3 hace trampa. Experto: dos rondas hacen trampa
-// y una es aleatoria (el jugador no puede ganar la partida).
+// y una es aleatoria. Experto permite prórrogas de dos rondas conservando el marcador.
 
 const RPS_CHOICES = ["rock", "paper", "scissors"];
 const RPS_BEATS = { rock: "scissors", paper: "rock", scissors: "paper" };
@@ -36,11 +36,18 @@ function runRpsGame(event, mode) {
     const resultsTitle = document.getElementById("rps-results-title");
     const resultsLines = document.getElementById("rps-results-lines");
     const acceptButton = document.getElementById("rps-results-accept");
+    const extraButton = document.getElementById("rps-extra-button");
+    const score = document.getElementById("rps-score");
 
     let round = 1;
     let playerWins = 0;
     let yoroWins = 0;
     let busy = false;
+    let roundLimit = 3;
+    let extraWinningRound = null;
+    let draws = 0;
+    let matchOver = false;
+    let finalized = false;
     const decisiveResults = [];
     // En Experto, una ronda al azar es la unica en la que Yoro no hace trampa.
     const expertoRandomRound = mode === "experto" ? 1 + Math.floor(Math.random() * 3) : null;
@@ -49,6 +56,7 @@ function runRpsGame(event, mode) {
     yoroCheers();
     ui.classList.remove("hidden");
     results.classList.add("hidden");
+    extraButton.classList.add("hidden");
     prepareRound();
 
     function prepareRound() {
@@ -59,7 +67,7 @@ function runRpsGame(event, mode) {
         roundResultText.textContent = "";
         yoroValue.textContent = "?";
         playerValue.textContent = "?";
-        roundLabel.textContent = t("rps_round", { round, total: 3 });
+        roundLabel.textContent = t("rps_round", { round, total: roundLimit });
     }
 
     function yoroChoiceFor(playerChoice) {
@@ -67,12 +75,16 @@ function runRpsGame(event, mode) {
         if (mode === "desafio") {
             return round === 3 ? rpsCounterChoice(playerChoice) : rpsRandomChoice();
         }
+        // Cada prórroga reserva una victoria de Yoro; el marcador se conserva.
+        if (round > 3) {
+            return round === extraWinningRound ? rpsCounterChoice(playerChoice) : rpsRandomChoice();
+        }
         // Experto: dos rondas hacen trampa; la ronda elegida al azar no.
         return round === expertoRandomRound ? rpsRandomChoice() : rpsCounterChoice(playerChoice);
     }
 
     function playRound(playerChoice) {
-        if (busy) return;
+        if (busy || matchOver || finalized || !RPS_CHOICES.includes(playerChoice)) return;
         busy = true;
         choices.classList.add("hidden");
         arena.classList.remove("hidden");
@@ -98,9 +110,7 @@ function runRpsGame(event, mode) {
             playerValue.textContent = rpsChoiceLabel(playerChoice);
 
             if (result === "draw") {
-                stats.games.rps.draws++;
-                stats.games.rps.modes[mode].draws++;
-                saveStats(stats);
+                draws++;
                 roundResultText.textContent = t("rps_round_draw");
                 dialogueParagraph.textContent = t("rps_round_draw");
                 feelYoro("surprised", 1600);
@@ -123,14 +133,14 @@ function runRpsGame(event, mode) {
             }
             decisiveResults.push({ round, result });
 
-            if (round >= 3) {
+            if (round >= roundLimit) {
                 nextButton.classList.add("hidden");
                 setTimeout(finishMatch, 1400);
             } else {
                 nextButton.textContent = t("rps_next_round");
                 nextButton.classList.remove("hidden");
             }
-            busy = false;
+            busy = round >= roundLimit;
         }, 2600);
     }
 
@@ -141,7 +151,7 @@ function runRpsGame(event, mode) {
     };
 
     nextButton.onclick = () => {
-        if (busy) return;
+        if (busy || matchOver || finalized) return;
         // Si la ronda fue empate, se repite la misma; si fue decisiva, avanza.
         if (decisiveResults.length < round) {
             prepareRound();
@@ -153,21 +163,10 @@ function runRpsGame(event, mode) {
 
     function finishMatch() {
         const playerWon = playerWins > yoroWins;
-        const modeStats = stats.games.rps.modes[mode];
-
-        stats.games.rps.plays++;
-        modeStats.plays++;
-        if (playerWon) {
-            stats.games.rps.wins++;
-            modeStats.wins++;
-        } else {
-            stats.games.rps.losses++;
-            modeStats.losses++;
-        }
-        saveStats(stats);
+        matchOver = true;
 
         // Reaccion final: enojado si el jugador gano las tres rondas.
-        if (playerWins === 3) feelYoro("angry", 4500);
+        if (playerWins === 3 && yoroWins === 0) feelYoro("angry", 4500);
         else if (playerWon) feelYoro("sad", 3500);
         else {
             feelYoro("happy", 3000);
@@ -185,10 +184,33 @@ function runRpsGame(event, mode) {
             line.textContent = t("rps_result_round", { round: item.round, result: t(resultKey) });
             return line;
         }));
+        score.textContent = t("rps_score", { player: playerWins, yoro: yoroWins });
+        extraButton.classList.toggle("hidden", mode !== "experto" || playerWon);
         results.classList.remove("hidden");
     }
 
+    extraButton.onclick = () => {
+        if (!matchOver || finalized || mode !== "experto") return;
+        matchOver = false;
+        results.classList.add("hidden");
+        roundLimit += 2;
+        round++;
+        extraWinningRound = round + Math.floor(Math.random() * 2);
+        prepareRound();
+    };
+
     acceptButton.onclick = () => {
+        if (!matchOver || finalized) return;
+        finalized = true;
+        const playerWon = playerWins > yoroWins;
+        const gameStats = stats.games.rps;
+        const modeStats = gameStats.modes[mode];
+        for (const entry of [gameStats, modeStats]) {
+            entry.plays++;
+            entry[playerWon ? "wins" : "losses"]++;
+            entry.draws += draws;
+        }
+        saveStats(stats);
         ui.classList.add("hidden");
         results.classList.add("hidden");
         dialogueContainer.style.opacity = 0;

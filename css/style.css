@@ -488,6 +488,12 @@ body {
     padding: 10px 16px;
 }
 
+#rps-results-lines {
+    max-height: min(24svh, 180px);
+    overflow-y: auto;
+    width: 100%;
+}
+
 .rps-divider {
     width: 2px;
     height: 20px;
